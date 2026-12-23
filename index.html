@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Nosso jeitinho de dever</title>
+<link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffcbd7">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fredoka:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1217);--ink:light-dark(#2b1720,#f7e9ee);--mute:light-dark(#6f5a63,#bfa6b0);--line:light-dark(#ecdfe4,#3d2a33);--soft:light-dark(#fbf4f6,#271a21);--rosa:light-dark(#ffcbd7,#5a2a3b);--forte:light-dark(#2b1720,#ffcbd7);--sobre:light-dark(#fff,#2b1720);--deve:light-dark(#b3201c,#ff9d94);--recebe:light-dark(#14703f,#7fdca6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Figtree,sans-serif;font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:28px}h2{font-size:21px}h3{font-size:17px}p{margin:0}
+.mute{color:var(--mute)}small,.p{font-size:14px}.deve{color:var(--deve)}.recebe{color:var(--recebe)}.v{white-space:nowrap;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:9px 16px;font-weight:600}
+button.pri{background:var(--forte);color:var(--sobre);border-color:var(--forte)}button.perigo{color:var(--deve)}button.link{border:0;background:none;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid light-dark(#d6336c,#ff8fb0);outline-offset:2px}
+input,select,textarea{width:100%;min-height:46px;border:1px solid light-dark(#cbb4bd,#6a4d59);border-radius:12px;background:var(--bg);padding:10px 12px}
+input:disabled,select:disabled,input[readonly]{background:var(--soft);color:var(--mute)}
+label,.rot{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+.acoes{display:flex;flex-wrap:wrap;gap:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#topo{display:flex;align-items:center;gap:10px;padding:10px max(16px,calc(50vw - 520px));background:var(--rosa)}
+#topo svg.pato{width:42px;height:42px;flex:none}#marca{font:600 18px/1.1 Fredoka,sans-serif;flex:1}
+#topo button{border:0;background:none;padding:10px;display:flex}
+#topo claude-share{--claude-color:var(--ink);--claude-background:transparent}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#nav{position:fixed;z-index:5;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding:4px 4px max(4px,env(safe-area-inset-bottom))}
+#nav a{display:grid;justify-items:center;gap:2px;padding:6px 0;font-size:13px;font-weight:600;color:var(--mute);text-decoration:none;border-radius:12px;white-space:nowrap}
+#nav a[aria-current]{color:var(--ink);background:var(--rosa)}
+main{padding-bottom:110px}
+.larg{padding-inline:max(16px,calc(50vw - 520px))}
+@media(min-width:900px){#nav{position:sticky;inset:0 0 auto;display:flex;gap:6px;border-top:0;border-bottom:1px solid var(--line);padding:8px max(16px,calc(50vw - 520px))}#nav a{display:flex;align-items:center;padding:9px 14px;font-size:15px}#nav svg{width:20px;height:20px}main{padding-bottom:60px}}
+.lg{display:none}@media(min-width:900px){.lg{display:inline}.sm{display:none}}
+body.fora #nav,body.fora #cfg{display:none}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="pato" viewBox="0 0 100 100">
+<ellipse cx="50" cy="94" rx="28" ry="3.6" fill="#2b1720" opacity=".16"/>
+<circle cx="50" cy="19" r="16" fill="#2f9e62"/><circle cx="50" cy="19" r="12.2" fill="#d9f5e4"/><text x="50" y="23.2" text-anchor="middle" font-family="Fredoka,Arial,sans-serif" font-weight="600" font-size="12" fill="#14603a">R$</text>
+<path d="M50 30c23 0 36 13 36 31S73 93 50 93 14 79 14 61s13-31 36-31z" fill="#ffd23f"/>
+<path d="M83 49c5 23-9 39-33 39-18 0-30-8-35-20 2 15 15 25 35 25 23 0 36-14 36-32 0-4-1-8-3-12z" fill="#f2ad1c" opacity=".7"/>
+<path d="M36 34c2-6 8-5 9-1 2-5 8-5 10 0 2-4 8-4 9 2-8 4-20 4-28-1z" fill="#f2ad1c"/>
+<circle cx="31" cy="52" r="4.8" fill="#2b1720"/><circle cx="32.7" cy="50.3" r="1.6" fill="#fff"/>
+<path d="M62 53.5q6.5-6.5 13 0" fill="none" stroke="#2b1720" stroke-width="3.4" stroke-linecap="round"/>
+<ellipse cx="23.5" cy="64" rx="5" ry="3.2" fill="#ff9f6b" opacity=".6"/><ellipse cx="76.5" cy="64" rx="5" ry="3.2" fill="#ff9f6b" opacity=".6"/>
+<path d="M33 72c4 13 10 16 17 16s13-3 17-16z" fill="#c9560f"/>
+<path d="M50 57c5 0 8 4 13 8 5 3 12 4 11 8-1 5-13 6-24 6s-23-1-24-6c-1-4 6-5 11-8 5-4 8-8 13-8z" fill="#f47b20"/>
+<path d="M50 57c5 0 8 4 13 8-8-3-18-3-26 0 5-4 8-8 13-8z" fill="#ff9d4d"/>
+<ellipse cx="45.5" cy="66.5" rx="1.5" ry="2.2" fill="#a8480a"/><ellipse cx="54.5" cy="66.5" rx="1.5" ry="2.2" fill="#a8480a"/>
+</symbol></defs></svg>
+<header id="topo"><svg class="pato" aria-hidden="true"><use href="#pato"/></svg><div id="marca">Nosso jeitinho de dever</div>
+<button id="cfg" data-a="ir" data-v="ajustes" aria-label="Ajustes"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></header>
+<nav id="nav" aria-label="Menu">
+<a href="#inicio"><svg class="i" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Início</a>
+<a href="#lancar" data-a="novo"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Lançar<span class="lg"> dívida</span></span></a>
+<a href="#movimentacoes" aria-label="Movimentações"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="sm">Dívidas</span><span class="lg">Movimentações</span></a>
+<a href="#fechamento" aria-label="Fechamento mensal"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span class="sm">Mensal</span><span class="lg">Fechamento mensal</span></a>
+<a href="#historico"><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2L4 8M4 4v4h4M12 8v4l3 2"/></svg>Histórico</a></nav>
+
+<style>
+.hero{background:var(--rosa);position:relative;overflow:hidden;padding-block:14px 26px}
+.hero .txt{position:relative;z-index:1}.hero h1{font-size:clamp(27px,6vw,46px);margin-top:4px;max-width:13em}
+.hero .grande{font:600 clamp(40px,11vw,76px)/1.05 Fredoka,sans-serif;white-space:nowrap;margin:6px 0 14px}
+.hero>svg{position:absolute;width:clamp(120px,26vw,260px);height:clamp(120px,26vw,260px);right:max(4px,calc(50vw - 530px));top:-6px}
+.hero .so{padding-right:clamp(96px,22vw,250px)}
+.barras{display:grid;gap:8px;max-width:620px;margin-bottom:18px}.barras div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;font-size:15px}
+.barras i{grid-column:1/-1;height:12px;border-radius:6px;background:var(--deve);min-width:3px}.barras i.z{background:var(--ink);opacity:.2}
+.sec{padding-top:28px}.sec>h2{margin-bottom:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--bg)}.card.cheio{background:var(--soft);border-color:var(--soft)}
+.card .n{font:600 28px/1.2 Fredoka,sans-serif;white-space:nowrap;margin:2px 0}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.kv>:last-child{text-align:right}
+.lista{list-style:none;margin:0;padding:0}.lista li{border-top:1px solid var(--line)}.lista li:first-child{border-top:0}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;border:0;border-radius:0;background:none;padding:12px 0;font-weight:400}
+.item b{font-weight:600;overflow-wrap:anywhere}.item .p{color:var(--mute)}.item>:nth-child(even){text-align:right}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:8px;padding:1px 8px;background:var(--soft);color:var(--ink);white-space:nowrap}.tag.pago{background:light-dark(#dff3e7,#183b28);color:var(--recebe)}.tag.parcial{background:light-dark(#fff0c9,#46360f);color:light-dark(#6b4a00,#ffd977)}.tag.atraso{background:light-dark(#ffe3e0,#4d1f1d);color:var(--deve)}
+.aviso{background:var(--soft);display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;justify-content:space-between;padding-block:4px}
+.vazio{padding:24px 0;color:var(--mute)}
+.mes{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:18px}.mes h1{text-align:center}.mes button{width:48px;padding:0;font-size:22px;flex:none}
+.ano{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ano button{padding:7px 4px;display:grid;justify-items:center;font-size:14px;line-height:1.3}.ano button span{font-weight:500;font-size:13px;white-space:nowrap}.ano button[aria-pressed=true]{background:var(--rosa);border-color:var(--ink)}.ano .hj{text-decoration:underline;text-underline-offset:3px}
+@media(min-width:760px){.ano{grid-template-columns:repeat(6,minmax(0,1fr))}}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 0 10px 10px;text-align:right;border-top:1px solid var(--line);font-size:15px;white-space:nowrap}thead th{border:0;font-size:14px;color:var(--mute)}th:first-child,td:first-child{text-align:left;padding-left:0;white-space:normal;overflow-wrap:anywhere}@media(max-width:420px){th,td{font-size:13px;padding-left:6px}}
+.form{display:grid;gap:18px;max-width:640px;padding-top:20px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg button{overflow-wrap:anywhere}.seg button[aria-pressed=true]{background:var(--forte);color:var(--sobre);border-color:var(--forte)}
+.parc{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1.35fr);gap:8px;align-items:center;margin-bottom:8px}
+.erro{color:var(--deve);font-weight:600}.erro:empty{display:none}
+.filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;padding-top:14px}
+dialog{border:0;border-radius:22px;background:var(--bg);color:var(--ink);width:min(560px,calc(100vw - 20px));max-height:88%;padding:20px;overflow:auto}dialog::backdrop{background:#1b1217a8}
+dialog .form{padding-top:14px}.cab{display:flex;justify-content:space-between;align-items:start;gap:12px}.cab button{flex:none}
+#toast{position:fixed;z-index:20;left:50%;bottom:92px;transform:translateX(-50%);background:var(--forte);color:var(--sobre);border-radius:14px;padding:12px 18px;font-weight:600;width:max-content;max-width:calc(100vw - 32px)}#toast[hidden]{display:none}
+.risc{text-decoration:line-through;opacity:.7}
+#boas{display:grid;justify-items:center;text-align:center;gap:6px;padding:26px 16px 0;background:var(--rosa)}#boas svg{width:190px;height:190px;margin-bottom:-14px}#boas h1{font-size:clamp(30px,8vw,46px)}#boas p{max-width:34em;padding-bottom:22px}
+</style>
+<main id="tela"><div class="larg vazio" role="status">Abrindo as contas…</div></main>
+<dialog id="dlg"></dialog><dialog id="conf"></dialog><div id="toast" role="status" hidden></div>
+
+<script src="armazenamento.js"></script>
+<script src="calculo.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), C = Calc, R$ = C.reais;
+// Modelo de HTML que escapa tudo o que for interpolado
+class Cru { constructor(s) { this.s = s; } }
+const esc = v => v instanceof Cru ? v.s : Array.isArray(v) ? v.map(esc).join('') : v === false || v == null ? '' : String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const h = (t, ...v) => new Cru(t.reduce((a, s, i) => a + s + (i < v.length ? esc(v[i]) : ''), ''));
+const poe = (el, x) => { el.innerHTML = esc(x); };
+const novoId = () => crypto.randomUUID().replace(/-/g, '').slice(0, 16);
+const local = { le(k, d) { try { return JSON.parse(localStorage.getItem('jd-' + k)) ?? d; } catch { return d; } }, grava(k, v) { try { localStorage.setItem('jd-' + k, JSON.stringify(v)); } catch {} } };
+
+const FILTROS = { pessoa: '', mes: '', ano: '', status: '', tipo: '' };
+const S = { db: null, baixar: null, cfg: null, cfgLida: false, dividas: [], pags: [], lidas: 0, mes: C.hoje().slice(0, 7), form: null, filtros: { ...FILTROS, ...local.le('filtros', {}) }, det: null, pag: null, erro: '' };
+const nome = p => S.cfg['p' + p], mesAtual = () => C.hoje().slice(0, 7);
+const ls = () => C.linhas(S.dividas, S.pags), porId = id => S.dividas.find(d => d.id === id);
+const ROTAS = { inicio, lancar, movimentacoes, fechamento, historico, ajustes };
+const rota = () => { const r = location.hash.slice(1); return Object.hasOwn(ROTAS, r) ? r : 'inicio'; };
+const Maiusc = s => s[0].toUpperCase() + s.slice(1);
+
+// ---------- desenho ----------
+function pronto() { return S.cfgLida && (!S.cfg || S.lidas === 2); }
+function desenha() {
+  document.body.classList.toggle('fora', !S.cfg);
+  if (S.cfg) $('#marca').textContent = S.cfg.app || 'Nosso jeitinho de dever';
+  if (S.erro) return poe($('#tela'), h`<div class="larg vazio" role="alert">${S.erro}</div>`);
+  if (!pronto()) return;
+  if (!S.cfg) return boasVindas();
+  const r = rota();
+  document.querySelectorAll('#nav a').forEach(a => a.hash === '#' + r ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  ROTAS[r]();
+}
+// Chegaram dados novos: não mexe em formulário que alguém está preenchendo
+function atualiza() {
+  if (!S.cfg || !pronto() || document.body.classList.contains('fora') || $('#tela [role=status]') || $('#tela [role=alert]')) desenha();
+  else {
+    $('#marca').textContent = S.cfg.app || 'Nosso jeitinho de dever';
+    const r = rota();
+    if (r === 'movimentacoes') listaMov(); else if (r !== 'lancar' && r !== 'ajustes') ROTAS[r]();
+  }
+  if (S.det && $('#dlg').open && !S.pag) detalhe(S.det);
+}
+let relogio; function toast(t) { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(relogio); relogio = setTimeout(() => { e.hidden = true; }, 4200); }
+
+function boasVindas() {
+  if ($('#boas')) return;
+  poe($('#tela'), h`<div id="boas"><svg aria-hidden="true"><use href="#pato"/></svg><h1>Nosso jeitinho de dever</h1><p>Lancem o que um deve ao outro. A conta do mês sai pronta, já compensada.</p></div>
+  <form class="larg form" id="fBoas" style="margin:auto"><div class="duo"><div><label for="n1">Primeira pessoa</label><input id="n1" maxlength="30" autocomplete="off" required></div><div><label for="n2">Segunda pessoa</label><input id="n2" maxlength="30" autocomplete="off" required></div></div>
+  <div><label for="nApp">Nome do aplicativo (opcional)</label><input id="nApp" maxlength="40" value="Nosso jeitinho de dever"></div><p class="erro" role="alert"></p>
+  <div class="acoes"><button class="pri" value="demo">Começar com exemplos</button><button value="zero">Começar do zero</button></div><p class="p mute">Os exemplos servem para testar e somem com um toque.</p></form>`);
+}
+function lerNomes(f) {
+  const p1 = f.querySelector('#n1').value.trim(), p2 = f.querySelector('#n2').value.trim();
+  const e = !p1 || !p2 ? 'Informe os dois nomes.' : p1.toLowerCase() === p2.toLowerCase() ? 'Use nomes diferentes para cada pessoa.' : '';
+  f.querySelector('.erro').textContent = e;
+  return e ? null : { p1, p2, app: f.querySelector('#nApp').value.trim() || 'Nosso jeitinho de dever' };
+}
+
+const tituloMes = (r, m) => r.situacao === 'deve' ? h`${nome(r.devedor)} deve a ${nome(3 - r.devedor)}` : r.situacao === 'empate' ? 'Contas empatadas. Ninguém deve neste mês' : r.situacao === 'quitado' ? h`${Maiusc(C.nomeMes(m))} está quitado` : h`Nada vence em ${C.nomeMes(m)}`;
+const barras = r => { const max = Math.max(r.pendente[1], r.pendente[2], 1); return h`<div class="barras">${[1, 2].map(p => h`<div><span>${nome(p)} deve a ${nome(3 - p)}</span><span class="v">${R$(r.pendente[p])}</span><i class="${r.pendente[p] ? '' : 'z'}" style="width:${r.pendente[p] * 100 / max}%"></i></div>`)}</div>`; };
+const hero = (r, m, rotulo) => h`<section class="hero larg"><svg aria-hidden="true"><use href="#pato"/></svg><div class="txt"><div class="so"><p class="mute" style="color:inherit">${rotulo}</p><h1>${tituloMes(r, m)}</h1></div><div class="grande ${r.devedor ? 'deve' : ''}">${R$(r.liquido)}</div>${r.qtd > 0 && barras(r)}
+  <div class="acoes">${(r.situacao === 'deve' || r.situacao === 'empate') && h`<button class="pri" data-a="acerto" data-v="${m}">Acertar ${C.nomeMes(m)}</button>`}<button data-a="novo">Lançar dívida</button></div></div></section>`;
+
+const STATUS = { pendente: 'Pendente', parcial: 'Parcialmente pago', pago: 'Pago' };
+const etiqueta = l => l.pendente && l.mes < mesAtual() ? h`<span class="tag atraso">${l.status === 'parcial' ? 'Parcial, atrasado' : 'Atrasado'}</span>` : h`<span class="tag ${l.status}">${STATUS[l.status]}</span>`;
+const linha = l => h`<li><button class="item" data-a="det" data-v="${l.divida.id}"><b>${l.divida.descricao}${l.de > 1 && ` (${l.n}/${l.de})`}</b><span class="v">${R$(l.valor)}</span><span class="p">${nome(l.devedor)} deve a ${nome(l.credor)}</span><span>${etiqueta(l)}</span>${l.status === 'parcial' && h`<span class="p">Pago ${R$(l.pago)}</span><span class="p">Falta ${R$(l.pendente)}</span>`}</button></li>`;
+const lista = a => h`<ul class="lista">${a.map(linha)}</ul>`;
+const saldoTxt = r => r.devedor ? h`${nome(r.devedor)} deve <span class="v deve">${R$(r.liquido)}</span>` : r.pendente[1] ? 'Empatado' : h`<span class="mute">R$ 0,00</span>`;
+
+function inicio() {
+  const l = ls(), m = mesAtual(), r = C.resumoMes(l, m), g = C.resumo(l), domes = l.filter(x => x.mes === m);
+  const temDemo = S.dividas.some(d => d.demo && !d.excluida);
+  poe($('#tela'), h`${temDemo && h`<div class="aviso larg"><span class="p">Há lançamentos de exemplo nas contas.</span><button class="link p" data-a="limpaDemo">Apagar exemplos</button></div>`}
+  ${hero(r, m, Maiusc(C.mesAno(m)))}
+  <section class="larg sec"><h2>Saldo acumulado geral</h2><div class="cards"><div class="card cheio"><p>${g.devedor ? h`${nome(g.devedor)} deve a ${nome(3 - g.devedor)}, no total` : g.pendente[1] ? 'Contas empatadas no total' : 'Ninguém deve nada'}</p><p class="n ${g.devedor ? 'deve' : ''}">${R$(g.liquido)}</p><p class="p mute">Tudo o que falta pagar, de todos os meses.</p></div>
+  <div class="card">${[['Meses anteriores', x => x.mes < m], ['Este mês', x => x.mes === m], ['Próximos meses', x => x.mes > m]].map(([t, f], i) => h`<div class="kv" ${new Cru(i ? '' : 'style="border:0;padding-top:0"')}><span>${t}</span><span>${saldoTxt(C.resumo(l.filter(f)))}</span></div>`)}
+  </div><div class="card">${[1, 2].map((p, i) => h`<div class="kv" ${new Cru(i ? '' : 'style="border:0;padding-top:0"')}><span>${nome(p)}</span><span>deve <span class="v deve">${R$(g.pendente[p])}</span><br>recebe <span class="v recebe">${R$(g.pendente[3 - p])}</span></span></div>`)}</div></div></section>
+  <section class="larg sec"><h2>Vence em ${C.nomeMes(m)}</h2>${domes.length ? lista(domes) : h`<p class="vazio">Nenhum lançamento para este mês.</p>`}</section>`);
+}
+
+function fechamento() {
+  const l = ls(), m = S.mes, a = m.slice(0, 4), d = l.filter(x => x.mes === m), r = C.resumo(d), t = o => o[1] + o[2];
+  poe($('#tela'), h`<div class="larg"><div class="mes"><button data-a="mes" data-v="${C.somaMes(m, -1)}" aria-label="Mês anterior">‹</button><h1>${Maiusc(C.mesAno(m))}</h1><button data-a="mes" data-v="${C.somaMes(m, 1)}" aria-label="Próximo mês">›</button></div>
+  <div class="acoes" style="justify-content:center;padding:6px 0 14px"><button data-a="mes" data-v="${C.somaMes(m, -12)}">${a - 1}</button><button data-a="mes" data-v="${mesAtual()}" ${new Cru(m === mesAtual() ? 'disabled' : '')}>Mês atual</button><button data-a="mes" data-v="${C.somaMes(m, 12)}">${+a + 1}</button></div>
+  <div class="ano">${C.MESES.map((n, i) => { const k = a + '-' + String(i + 1).padStart(2, '0'), x = C.resumoMes(l, k); return h`<button data-a="mes" data-v="${k}" aria-pressed="${k === m}" aria-label="${C.mesAno(k)}"><b class="${k === mesAtual() ? 'hj' : ''}">${Maiusc(n.slice(0, 3))}</b><span class="${x.devedor ? 'deve' : 'mute'}">${x.situacao === 'vazio' ? '–' : x.situacao === 'quitado' ? 'Quitado' : x.situacao === 'empate' ? 'Empate' : C.numero(x.liquido)}</span></button>`; })}</div></div><div style="height:18px"></div>
+  ${hero(r, m, 'Saldo líquido do mês')}
+  ${d.length ? h`<section class="larg sec"><h2>Contas de ${C.nomeMes(m)}</h2><table><thead><tr><th>Quem deve</th><th>Vence</th><th>Pago</th><th>Falta</th></tr></thead><tbody>${[1, 2].map(p => h`<tr><td>${nome(p)}</td><td>${R$(r.valor[p])}</td><td>${R$(r.pago[p])}</td><td class="v deve">${R$(r.pendente[p])}</td></tr>`)}<tr><td><b>Total</b></td><td>${R$(t(r.valor))}</td><td>${R$(t(r.pago))}</td><td class="v">${R$(t(r.pendente))}</td></tr></tbody></table>
+  <p class="p mute" style="padding-top:8px">O saldo líquido compensa o que falta de cada um, só dentro deste mês.</p></section><section class="larg sec"><h2>Lançamentos</h2>${lista(d)}</section>` : ''}`);
+}
+
+const op = (v, t, s) => h`<option value="${v}" ${new Cru(String(v) === String(s) ? 'selected' : '')}>${t}</option>`;
+function movimentacoes() {
+  const f = S.filtros, anos = [...new Set([mesAtual().slice(0, 4), f.ano, ...ls().map(l => l.mes.slice(0, 4))])].filter(Boolean).sort();
+  const sel = (k, t, os) => h`<div><label for="f-${k}">${t}</label><select id="f-${k}" data-f="${k}">${os.map(o => op(o[0], o[1], f[k]))}</select></div>`;
+  poe($('#tela'), h`<div class="larg" style="padding-top:20px"><h1>Movimentações</h1><div class="filtros">
+  ${sel('pessoa', 'Quem deve', [['', 'Todos'], [1, nome(1)], [2, nome(2)]])}${sel('mes', 'Mês', [['', 'Todos'], ...C.MESES.map((n, i) => [String(i + 1).padStart(2, '0'), Maiusc(n)])])}${sel('ano', 'Ano', [['', 'Todos'], ...anos.map(a => [a, a])])}
+  ${sel('status', 'Status', [['', 'Todos'], ['aberto', 'Em aberto'], ['pendente', 'Pendente'], ['parcial', 'Parcialmente pago'], ['pago', 'Pago']])}${sel('tipo', 'Tipo', [['', 'Todos'], ['unico', 'Pagamento único'], ['parcelado', 'Parcelado']])}</div><div id="lista"></div></div>`);
+  listaMov();
+}
+function listaMov() {
+  const f = S.filtros, l = ls(), v = l.filter(x => (!f.pessoa || x.devedor === +f.pessoa) && (!f.mes || x.mes.slice(5) === f.mes) && (!f.ano || x.mes.slice(0, 4) === f.ano) && (!f.status || (f.status === 'aberto' ? x.pendente > 0 : x.status === f.status)) && (!f.tipo || x.divida.tipo === f.tipo));
+  const grupos = Map.groupBy ? [...Map.groupBy(v, x => x.mes)] : [...v.reduce((g, x) => g.set(x.mes, [...(g.get(x.mes) || []), x]), new Map())];
+  poe($('#lista'), h`<div class="acoes" style="align-items:center;justify-content:space-between;padding-top:10px;min-height:54px"><span class="p mute">${v.length} de ${l.length} ${l.length === 1 ? 'vencimento' : 'vencimentos'}</span>${Object.values(f).some(Boolean) && h`<button class="link p" data-a="limpaFiltro">Limpar filtros</button>`}</div>
+  ${v.length ? grupos.map(([m, a]) => h`<section style="padding-bottom:18px"><h2 class="kv" style="font-size:19px;border:0;border-bottom:2px solid var(--rosa)"><span>${Maiusc(C.mesAno(m))}</span></h2>${lista(a)}</section>`) : h`<p class="vazio">${l.length ? 'Nada com esses filtros.' : 'Nenhuma dívida lançada ainda.'}</p>${!l.length && h`<button class="pri" data-a="novo">Lançar dívida</button>`}`}`);
+}
+
+function historico() {
+  const ev = S.pags.map(p => ({ t: p.criado, p })).concat(S.dividas.filter(d => d.excluida).map(d => ({ t: d.excluidaEm, d }))).sort((a, b) => b.t - a.t);
+  poe($('#tela'), h`<div class="larg" style="padding-top:20px"><h1>Histórico</h1><p class="mute" style="padding:4px 0 10px">Pagamentos, acertos e lançamentos excluídos. Nada some daqui.</p>${ev.length ? h`<ul class="lista">${ev.map(({ p, d }) => {
+    if (d) return h`<li><div class="item"><b>${d.descricao}</b><span class="v risc">${R$(d.total)}</span><span class="p">Lançamento excluído em ${C.dataBR(C.hoje(new Date(d.excluidaEm)))}</span><span></span><span><button class="link p" data-a="restauraDivida" data-v="${d.id}">Desfazer exclusão</button></span></div></li>`;
+    const x = porId(p.itens[0].divida), i = x ? x.parcelas.findIndex(q => q.id === p.itens[0].parcela) : -1, ac = p.tipo === 'acerto';
+    return h`<li><div class="item"><b class="${p.estornado ? 'risc' : ''}">${ac ? 'Acerto de ' + C.mesAno(p.mes) : x ? x.descricao + (x.parcelas.length > 1 ? ` (${i + 1}/${x.parcelas.length})` : '') : 'Pagamento'}</b><span class="v ${p.estornado ? 'risc' : 'recebe'}">${R$(p.valor)}</span>
+    <span class="p">${p.quem ? nome(p.quem) + ' pagou em ' : 'Compensado em '}${C.dataBR(p.data)}</span><span>${p.estornado ? h`<span class="tag atraso">Estornado</span>` : x?.excluida && !ac && h`<span class="tag">Dívida excluída</span>`}</span>
+    ${ac && h`<span class="p">Quitou ${p.itens.length} ${p.itens.length === 1 ? 'vencimento' : 'vencimentos'} do mês, já com a compensação</span><span></span>`}${p.obs && h`<span class="p" style="overflow-wrap:anywhere">${p.obs}</span><span></span>`}${!p.estornado && h`<span><button class="link p" data-a="estorna" data-v="${p.id}">Estornar</button></span>`}</div></li>`; })}</ul>` : h`<p class="vazio">Nenhum pagamento registrado ainda.</p>`}</div>`);
+}
+
+function ajustes() {
+  const demo = S.dividas.some(d => d.demo);
+  poe($('#tela'), h`<div class="larg" style="padding-top:20px"><h1>Ajustes</h1><form class="form" id="fNomes"><div class="duo"><div><label for="n1">Primeira pessoa</label><input id="n1" maxlength="30" value="${S.cfg.p1}"></div><div><label for="n2">Segunda pessoa</label><input id="n2" maxlength="30" value="${S.cfg.p2}"></div></div><div><label for="nApp">Nome do aplicativo</label><input id="nApp" maxlength="40" value="${S.cfg.app}"></div><p class="erro" role="alert"></p><div><button class="pri">Salvar nomes</button></div></form>
+  <section class="sec"><h2>Exportar para Excel</h2><div class="acoes"><button data-a="csvDividas">Dívidas (CSV)</button><button data-a="csvPags">Pagamentos (CSV)</button></div></section>
+  <section class="sec"><h2>Backup</h2><p class="mute" style="padding-bottom:12px">Restaurar substitui tudo o que está no aplicativo pelo conteúdo do arquivo.</p><div class="acoes"><button data-a="backup">Fazer backup</button><button data-a="restaura">Restaurar backup</button></div><input type="file" id="arq" accept=".json,application/json" hidden></section>
+  <section class="sec"><h2>Exemplos</h2><div class="acoes">${demo ? h`<button class="perigo" data-a="limpaDemo">Apagar exemplos</button>` : h`<button data-a="criaDemo">Carregar exemplos</button>`}</div></section></div>`);
+}
+
+// ---------- formulário de lançamento ----------
+function formNovo() { const m = mesAtual(); return { id: novoId(), novo: true, trava: false, descricao: '', devedor: 0, tipo: 'unico', total: '', cada: '', qtd: '2', data: C.dataBR(C.hoje()), dataAuto: true, mes: m, obs: '', parcelas: [{ id: 'p1', valor: '', mes: m }] }; }
+function formDe(d) {
+  const pg = C.pagos(S.pags);
+  return { id: d.id, novo: false, trava: d.parcelas.some(p => pg[d.id + '|' + p.id]), descricao: d.descricao, devedor: d.devedor, tipo: d.tipo, total: C.numero(d.total), cada: C.numero(d.parcelas[0].valor), qtd: String(Math.max(2, d.parcelas.length)), data: C.dataBR(d.data), mes: d.parcelas[0].mes, obs: d.obs, parcelas: d.parcelas.map(p => ({ id: p.id, valor: C.numero(p.valor), mes: p.mes })) };
+}
+function opMeses(s) { const b = mesAtual(), a = Array.from({ length: 109 }, (_, i) => C.somaMes(b, i - 24)); if (s && !a.includes(s)) { a.push(s); a.sort(); } return a.map(m => op(m, C.nomeMes(m) + '/' + m.slice(0, 4), s)); }
+function lancar() {
+  const f = S.form ||= formNovo(), t = new Cru(f.trava ? 'disabled' : ''), par = f.tipo === 'parcelado';
+  const seg = (k, os) => h`<div class="seg">${os.map(([v, n]) => h`<button type="button" data-a="seg" data-k="${k}" data-v="${v}" aria-pressed="${String(f[k]) === String(v)}" ${t}>${n}</button>`)}</div>`;
+  poe($('#tela'), h`<form class="larg form" id="fDiv" style="max-width:none" autocomplete="off"><div style="display:grid;gap:18px;max-width:640px"><h1>${f.novo ? 'Lançar dívida' : 'Editar dívida'}</h1>
+  ${f.trava && h`<p class="p mute">Como já há pagamento registrado, quem deve, o tipo e a quantidade de parcelas ficam travados.</p>`}
+  <div><label for="d-desc">Descrição</label><input id="d-desc" data-c="descricao" maxlength="80" placeholder="Almoço, viagem, empréstimo…" value="${f.descricao}"></div>
+  <div><span class="rot">Quem deve pagar</span>${seg('devedor', [[1, nome(1)], [2, nome(2)]])}<p class="p" id="recebe" style="padding-top:6px">${f.devedor ? h`Quem recebe: <b class="recebe">${nome(3 - f.devedor)}</b>` : h`<span class="mute">Quem recebe é preenchido sozinho.</span>`}</p></div>
+  <div><span class="rot">Tipo de pagamento</span>${seg('tipo', [['unico', 'Pagamento único'], ['parcelado', 'Parcelado']])}</div>
+  <div class="${par ? 'duo' : ''}"><div><label for="d-total">Valor total (R$)</label><input id="d-total" data-c="total" inputmode="decimal" placeholder="0,00" value="${f.total}" ${new Cru(f.trava && par ? 'readonly' : '')}></div>
+  ${par && h`<div><label for="d-qtd">Parcelas</label><input id="d-qtd" data-c="qtd" inputmode="numeric" maxlength="2" value="${f.qtd}" ${t}></div>`}</div>
+  ${par && !f.trava && h`<div><label for="d-cada">Valor de cada parcela (R$)</label><input id="d-cada" data-c="cada" inputmode="decimal" placeholder="0,00" value="${f.cada}"></div>`}
+  <div class="duo"><div><label for="d-mes">${par ? 'Mês da primeira parcela' : 'Mês de vencimento'}</label><select id="d-mes" data-c="mes" ${new Cru(f.trava && par ? 'disabled' : '')}>${opMeses(f.mes)}</select></div><div><label for="d-data">Data do lançamento</label><input id="d-data" data-c="data" data-data inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" value="${f.data}"></div></div>
+  <div id="parcelas"></div>
+  <div><label for="d-obs">Observações (opcional)</label><textarea id="d-obs" data-c="obs" maxlength="300" rows="2">${f.obs}</textarea></div>
+  <p class="erro" role="alert"></p><div class="acoes"><button class="pri" id="salvar">${f.novo ? 'Salvar dívida' : 'Salvar alterações'}</button>${!f.novo && h`<button type="button" data-a="cancelaEd">Cancelar</button>`}</div></div></form>`);
+  parcelas();
+}
+function parcelas() {
+  const f = S.form, el = $('#parcelas'); if (!el) return;
+  if (f.tipo !== 'parcelado') return poe(el, '');
+  poe(el, h`<span class="rot">Parcelas (ajuste valor ou mês se precisar)</span>${f.parcelas.map((p, i) => h`<div class="parc"><span class="mute">${i + 1}</span><input id="pv-${i}" data-pv="${i}" inputmode="decimal" aria-label="Valor da parcela ${i + 1}" value="${p.valor}"><select id="pm-${i}" data-pm="${i}" aria-label="Mês da parcela ${i + 1}">${opMeses(p.mes)}</select></div>`)}<div id="soma" class="p"></div>`);
+  soma();
+}
+function soma() {
+  const f = S.form, el = $('#soma'); if (!el) return;
+  const v = f.parcelas.map(p => C.lerValor(p.valor)), s = v.some(x => x === null) ? null : v.reduce((a, b) => a + b, 0);
+  if (f.trava && s !== null) { f.total = C.numero(s); $('#d-total').value = f.total; }
+  const t = C.lerValor(f.total);
+  poe(el, s === null || t === null ? h`<span class="mute">Informe o valor total e a quantidade.</span>` : s === t ? h`Soma das parcelas: <span class="v">${R$(s)}</span>` : h`<span class="deve">As parcelas somam ${R$(s)} e o total é ${R$(t)}.</span> <button type="button" class="link p" data-a="usaSoma">Usar ${R$(s)} como total</button>`);
+}
+const qtdOk = f => /^\d{1,2}$/.test(f.qtd) && +f.qtd >= 2 && +f.qtd <= 60;
+// Refaz as parcelas quando muda total, quantidade ou primeiro mês
+function distribui(so) {
+  const f = S.form; if (f.trava) return;
+  if (f.tipo === 'unico') { f.parcelas = [{ id: f.parcelas[0].id, valor: f.total, mes: f.mes }]; return; }
+  if (!qtdOk(f)) { f.parcelas = f.parcelas.slice(0, 1).map(p => ({ ...p, valor: '' })); parcelas(); return; }
+  const n = +f.qtd, t = C.lerValor(f.total), ant = f.parcelas, vs = t && t >= n ? C.dividir(t, n) : null, ids = new Set(ant.map(p => p.id));
+  f.parcelas = Array.from({ length: n }, (_, i) => { let id = ant[i]?.id; for (let k = i + 1; !id; k++) if (!ids.has('p' + k)) ids.add(id = 'p' + k);
+    return { id, valor: so === 'mes' && ant[i] ? ant[i].valor : vs ? C.numero(vs[i]) : '', mes: so === 'valor' && ant[i] ? ant[i].mes : C.somaMes(f.mes, i) }; });
+  if (so !== 'cada' && so !== 'mes') { f.cada = vs ? C.numero(vs[0]) : ''; const e = $('#d-cada'); if (e) e.value = f.cada; }
+  parcelas();
+}
+function campo(e) {
+  const f = S.form, k = e.dataset.c;
+  if (e.dataset.pv) { f.parcelas[e.dataset.pv].valor = e.value; return soma(); }
+  if (e.dataset.pm) { f.parcelas[e.dataset.pm].mes = e.value; if (e.dataset.pm === '0') { f.mes = e.value; $('#d-mes').value = e.value; } return; }
+  f[k] = e.value; if (k === 'data') f.dataAuto = false;
+  if (k === 'total') { distribui('valor'); }
+  else if (k === 'mes') { if (f.trava) f.parcelas[0].mes = f.mes; else distribui('mes'); }
+  else if (k === 'qtd') { distribui(); }
+  else if (k === 'cada') { const v = C.lerValor(f.cada); if (v && qtdOk(f)) { f.total = C.numero(v * +f.qtd); $('#d-total').value = f.total; distribui('cada'); } }
+}
+async function salvaDivida(form) {
+  const f = S.form, er = t => { form.querySelector('.erro').textContent = t; };
+  const antigo = porId(f.id), data = f.novo && f.dataAuto ? C.hoje() : C.lerData(f.data);
+  const total = C.lerValor(f.total), par = f.tipo === 'parcelado';
+  if (par && !f.trava && !qtdOk(f)) return er('A quantidade de parcelas deve ficar entre 2 e 60.');
+  const d = { id: f.id, descricao: f.descricao.trim(), devedor: +f.devedor, total: total ?? 0, tipo: f.tipo, data, obs: f.obs.trim(),
+    parcelas: par ? f.parcelas.map(p => ({ id: p.id, valor: C.lerValor(p.valor) ?? 0, mes: p.mes })) : [{ id: f.parcelas[0].id, valor: total ?? 0, mes: f.mes }],
+    criado: antigo?.criado || Date.now(), demo: antigo?.demo || false, excluida: false, excluidaEm: 0 };
+  // Confere de novo os pagamentos: o outro aparelho pode ter registrado um agora
+  const pg = C.pagos(S.pags);
+  if (!f.novo && !f.trava && antigo && antigo.parcelas.some(p => pg[d.id + '|' + p.id])) return er('Um pagamento acabou de ser registrado nesta dívida. Cancele e abra a edição de novo.');
+  if (!f.novo && (!antigo || antigo.excluida)) return er('Esta dívida foi excluída em outro aparelho.');
+  const e = C.erroDivida(d, pg) || (!data ? 'Informe a data no formato DD/MM/AAAA.' : ''); if (e) return er(e);
+  er('');
+  if (C.repetida(d, S.dividas) && !await pergunta('Lançamento repetido?', `Já existe “${d.descricao}” de ${R$(d.total)}, com a mesma data e o mesmo vencimento.`, 'Lançar mesmo assim')) return;
+  if (await grava(() => S.db.doc('dividas/' + d.id).set(d), form.querySelector('#salvar'))) {
+    const novo = f.novo; S.form = null; toast(novo ? 'Dívida lançada.' : 'Alterações salvas.');
+    if (novo) ir('inicio'); else ir('movimentacoes');
+  }
+}
+
+// ---------- janelas ----------
+function abre(el) { if (!el.open) el.showModal(); }
+function pergunta(tit, txt, ok, perigo) {
+  const c = $('#conf'); c.returnValue = '';
+  poe(c, h`<h2>${tit}</h2><p style="padding:8px 0 18px">${txt}</p><form method="dialog" class="acoes"><button class="${perigo ? 'perigo' : 'pri'}" value="sim">${ok}</button><button value="nao">Cancelar</button></form>`);
+  abre(c); return new Promise(r => c.addEventListener('close', () => r(c.returnValue === 'sim'), { once: true }));
+}
+const cab = t => h`<div class="cab"><h2>${t}</h2><button type="button" data-a="fecha" aria-label="Fechar">✕</button></div>`;
+function detalhe(id) {
+  const d = porId(id); if (!d || d.excluida) { S.det = null; $('#dlg').close(); return; }
+  S.det = id; S.pag = null;
+  const l = ls().filter(x => x.divida.id === id), r = C.resumo(l), t = o => o[d.devedor], ps = S.pags.filter(p => p.itens.some(i => i.divida === id)).sort((a, b) => a.criado - b.criado);
+  poe($('#dlg'), h`${cab(d.descricao)}<p style="padding-bottom:10px">${nome(d.devedor)} deve a ${nome(3 - d.devedor)}</p>
+  ${[['Valor original', R$(d.total)], ['Valor pago', R$(t(r.pago))], ['Saldo pendente', R$(t(r.pendente))], ['Data do lançamento', C.dataBR(d.data)]].map(([a, b]) => h`<div class="kv"><span class="mute">${a}</span><span class="v">${b}</span></div>`)}${d.obs && h`<div class="kv"><span class="mute">Observações</span><span style="overflow-wrap:anywhere">${d.obs}</span></div>`}
+  <h3 style="padding-top:16px">${l.length > 1 ? 'Parcelas' : 'Vencimento'}</h3><ul class="lista">${l.map(x => h`<li><div class="item"><b>${l.length > 1 && x.n + '. '}${Maiusc(C.mesAno(x.mes))}</b><span class="v">${R$(x.valor)}</span><span>${etiqueta(x)}${x.status === 'parcial' && h` <span class="p">falta ${R$(x.pendente)}</span>`}</span>${x.pendente > 0 ? h`<button data-a="pagar" data-v="${id}" data-p="${x.parcela.id}">Pagar</button>` : h`<span></span>`}${x.excesso > 0 && h`<span class="p deve">Há ${R$(x.excesso)} pagos a mais. Estorne o repetido no Histórico.</span>`}</div></li>`)}</ul>
+  ${ps.length > 0 && h`<h3 style="padding-top:16px">Pagamentos</h3><ul class="lista">${ps.map(p => h`<li><div class="item"><span>${C.dataBR(p.data)}, ${p.tipo === 'acerto' ? 'acerto do mês' : nome(p.quem)}${p.estornado && ' (estornado)'}</span><span class="v ${p.estornado ? 'risc' : 'recebe'}">${R$(p.itens.filter(i => i.divida === id).reduce((s, i) => s + i.valor, 0))}</span>${p.obs && h`<span class="p">${p.obs}</span>`}</div></li>`)}</ul>`}
+  <div class="acoes" style="padding-top:16px"><button data-a="edita" data-v="${id}">Editar</button><button class="perigo" data-a="exclui" data-v="${id}">Excluir</button></div>`);
+  abre($('#dlg'));
+}
+const campoData = h`<div><label for="g-data">Data do pagamento</label><input id="g-data" data-data inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA"></div><div><label for="g-obs">Observação (opcional)</label><input id="g-obs" maxlength="300" placeholder="Pix, dinheiro…"></div><p class="erro" role="alert"></p>`;
+function pagar(id, parc) {
+  const l = ls().find(x => x.divida.id === id && x.parcela.id === parc); if (!l) return;
+  S.pag = { id: novoId(), divida: id, parcela: parc };
+  poe($('#dlg'), h`${cab('Registrar pagamento')}<p>${l.divida.descricao}${l.de > 1 && ` (${l.n}/${l.de})`}, ${C.mesAno(l.mes)}. Falta <span class="v">${R$(l.pendente)}</span>.</p><form class="form" id="fPag" autocomplete="off"><div class="duo"><div><label for="g-valor">Valor pago (R$)</label><input id="g-valor" inputmode="decimal" value="${C.numero(l.pendente)}"></div><div><label for="g-quem">Quem pagou</label><select id="g-quem">${[1, 2].map(p => op(p, nome(p), l.devedor))}</select></div></div>${campoData}<div class="acoes"><button class="pri">Registrar pagamento</button><button type="button" data-a="det" data-v="${id}">Voltar</button></div></form>`);
+  $('#g-data').value = C.dataBR(C.hoje());
+}
+function lerPag(form) {
+  const er = t => { form.querySelector('.erro').textContent = t; return null; }, data = C.lerData($('#g-data').value);
+  if (!data) return er('Informe a data no formato DD/MM/AAAA.');
+  if (data > C.hoje()) return er('A data do pagamento não pode ser futura.');
+  er(''); return { data, obs: $('#g-obs').value.trim(), criado: Date.now(), estornado: false, estornadoEm: 0 };
+}
+async function salvaPag(form) {
+  const g = S.pag, l = ls().find(x => x.divida.id === g.divida && x.parcela.id === g.parcela), v = C.lerValor($('#g-valor').value), er = form.querySelector('.erro');
+  if (!l) return void (er.textContent = 'Esta parcela não existe mais.');
+  if (!v) return void (er.textContent = 'Informe um valor maior que zero.');
+  if (v > l.pendente) return void (er.textContent = 'O valor passa do que falta pagar (' + R$(l.pendente) + ').');
+  const b = lerPag(form); if (!b) return;
+  const p = { id: g.id, tipo: 'pagamento', quem: +$('#g-quem').value, valor: v, mes: l.mes, itens: [{ divida: g.divida, parcela: g.parcela, valor: v }], demo: l.divida.demo, ...b };
+  if (await grava(() => S.db.doc('pagamentos/' + p.id).set(p), form.querySelector('.pri'))) { toast('Pagamento registrado.'); detalhe(g.divida); }
+}
+// Acerto: um único registro quita tudo o que falta no mês, então nunca grava pela metade
+function acerto(m) {
+  const a = ls().filter(l => l.mes === m && l.pendente), r = C.resumo(a); if (!a.length) return;
+  S.det = null; S.pag = { id: novoId(), mes: m, itens: a.map(l => ({ divida: l.divida.id, parcela: l.parcela.id, valor: l.pendente })) };
+  poe($('#dlg'), h`${cab('Acertar ' + C.nomeMes(m))}<p style="padding-top:6px">${r.devedor ? h`${nome(r.devedor)} paga <span class="v">${R$(r.liquido)}</span> a ${nome(3 - r.devedor)} e o mês fica quitado.` : 'As contas empatam: ninguém paga nada e o mês fica quitado.'}</p><p class="p mute" style="padding-top:4px">${a.length === 1 ? 'O vencimento em aberto será marcado como pago.' : `Os ${a.length} vencimentos em aberto serão marcados como pagos${Math.min(r.pendente[1], r.pendente[2]) ? ', com ' + R$(Math.min(r.pendente[1], r.pendente[2])) + ' compensados de cada lado' : ''}.`}</p><form class="form" id="fAc" autocomplete="off">${campoData}<div class="acoes"><button class="pri">Confirmar acerto</button><button type="button" data-a="fecha">Cancelar</button></div></form>`);
+  $('#g-data').value = C.dataBR(C.hoje()); abre($('#dlg'));
+}
+async function salvaAcerto(form) {
+  const g = S.pag, a = ls().filter(l => l.mes === g.mes && l.pendente), r = C.resumo(a), agora = JSON.stringify(a.map(l => ({ divida: l.divida.id, parcela: l.parcela.id, valor: l.pendente })));
+  if (agora !== JSON.stringify(g.itens)) return void (form.querySelector('.erro').textContent = 'As contas do mês mudaram agora há pouco. Feche e abra o acerto de novo.');
+  const b = lerPag(form); if (!b) return;
+  const p = { id: g.id, tipo: 'acerto', quem: r.devedor, valor: r.liquido, mes: g.mes, itens: g.itens, demo: a.every(l => l.divida.demo), ...b };
+  if (await grava(() => S.db.doc('pagamentos/' + p.id).set(p), form.querySelector('.pri'))) { S.pag = null; $('#dlg').close(); toast(Maiusc(C.nomeMes(g.mes)) + ' quitado.'); }
+}
+
+// ---------- gravação ----------
+async function grava(fn, bt) {
+  if (bt) bt.disabled = true;
+  try {
+    try { await fn(); } catch (e) { if (e?.code !== 'unavailable') throw e; await new Promise(r => setTimeout(r, 600 + Math.random() * 600)); await fn(); }
+    return true;
+  } catch (e) {
+    toast(e?.code === 'invalid_argument' ? 'Não foi salvo. Seu acesso pode ser só de leitura: peça acesso de Editor.' : e?.code === 'quota_exceeded' ? 'Não foi salvo: o espaço de dados está cheio.' : 'Não foi salvo. Verifique a conexão e tente de novo.');
+    return false;
+  } finally { if (bt) bt.disabled = false; }
+}
+async function limpaDemo(bt) {
+  const ds = S.dividas.filter(d => d.demo), ids = new Set(ds.map(d => d.id));
+  if (!await pergunta('Apagar os exemplos?', 'Somem só os lançamentos de exemplo e os pagamentos deles. O que vocês lançaram continua.', 'Apagar exemplos', true)) return;
+  const ps = S.pags.filter(p => p.itens.some(i => ids.has(i.divida)));
+  const ok = await grava(async () => {
+    for (const p of ps) { const resto = p.itens.filter(i => !ids.has(i.divida)); // acerto que também quitou dívida de verdade continua valendo para ela
+      if (!resto.length) await S.db.doc('pagamentos/' + p.id).delete();
+      else { const t = { 1: 0, 2: 0 }; for (const i of resto) t[porId(i.divida)?.devedor || 1] += i.valor; await S.db.doc('pagamentos/' + p.id).set({ ...p, itens: resto, demo: false, valor: Math.abs(t[1] - t[2]), quem: t[1] > t[2] ? 1 : t[2] > t[1] ? 2 : 0 }); } }
+    for (const d of ds) await S.db.doc('dividas/' + d.id).delete();
+  }, bt);
+  if (ok) { toast('Exemplos apagados.'); desenha(); }
+}
+async function criaDemo(bt) {
+  const e = C.exemplos();
+  const ok = await grava(async () => { for (const d of e.dividas) await S.db.doc('dividas/' + d.id).set(d); for (const p of e.pagamentos) await S.db.doc('pagamentos/' + p.id).set(p); }, bt);
+  if (ok) toast('Exemplos carregados.'); return ok;
+}
+async function salvaArq(nomeArq, dados) {
+  if (S.baixar) try { await S.baixar.save({ filename: nomeArq, data: dados }); return toast('Arquivo salvo.'); } catch (e) { if (e?.code === 'declined') return; if (e?.code === 'rate_limited') return toast('Aguarde um instante e tente de novo.'); }
+  // Sem download nesta visualização: mostra o conteúdo para copiar
+  poe($('#dlg'), h`${cab('Copiar conteúdo')}<p style="padding:8px 0">O download não está disponível aqui. Copie e salve como ${nomeArq}.</p><textarea id="copia" rows="8" readonly>${dados.replace('\ufeff', '')}</textarea><div class="acoes" style="padding-top:12px"><button class="pri" data-a="copia">Copiar</button></div>`);
+  S.det = null; abre($('#dlg'));
+}
+const carimbo = () => C.hoje();
+function csvDividas() {
+  salvaArq(`dividas-${carimbo()}.csv`, C.csv(['Descrição', 'Devedor', 'Credor', 'Tipo', 'Parcela', 'Data do lançamento', 'Mês de vencimento', 'Valor', 'Pago', 'Pendente', 'Status', 'Observações'],
+    ls().map(l => [l.divida.descricao, nome(l.devedor), nome(l.credor), l.divida.tipo === 'unico' ? 'Único' : 'Parcelado', `${l.n} de ${l.de}`, C.dataBR(l.divida.data), C.mesAno(l.mes), C.numero(l.valor), C.numero(l.pago), C.numero(l.pendente), STATUS[l.status], l.divida.obs])));
+}
+function csvPags() {
+  salvaArq(`pagamentos-${carimbo()}.csv`, C.csv(['Data', 'Tipo', 'Quem pagou', 'Dívida', 'Parcela', 'Valor abatido', 'Situação', 'Observação'],
+    [...S.pags].sort((a, b) => a.data < b.data ? -1 : 1).flatMap(p => p.itens.map(i => { const d = porId(i.divida), n = d ? d.parcelas.findIndex(q => q.id === i.parcela) + 1 : ''; return [C.dataBR(p.data), p.tipo === 'acerto' ? 'Acerto do mês' : 'Pagamento', p.quem ? nome(p.quem) : 'Compensação', d?.descricao, n, C.numero(i.valor), p.estornado ? 'Estornado' : d?.excluida ? 'Dívida excluída' : 'Válido', p.obs]; }))));
+}
+async function restaura(arq) {
+  let b; try { b = C.lerBackup(await arq.text()); } catch (e) { return toast(e.message); }
+  if (!await pergunta('Restaurar este backup?', `Entram ${b.dividas.length} dívidas e ${b.pagamentos.length} pagamentos do arquivo. O que está no aplicativo hoje será substituído.`, 'Restaurar', true)) return;
+  toast('Restaurando…');
+  const ok = await grava(async () => {
+    for (const d of b.dividas) await S.db.doc('dividas/' + d.id).set(d);
+    for (const p of b.pagamentos) await S.db.doc('pagamentos/' + p.id).set(p);
+    const fica = new Set([...b.dividas, ...b.pagamentos].map(x => x.id));
+    for (const p of S.pags.filter(p => !fica.has(p.id))) await S.db.doc('pagamentos/' + p.id).delete();
+    for (const d of S.dividas.filter(d => !fica.has(d.id))) await S.db.doc('dividas/' + d.id).delete();
+    await S.db.doc('config/principal').set(b.config);
+  });
+  if (ok) { toast('Backup restaurado.'); ir('inicio'); } else toast('A restauração não terminou. Restaure o mesmo arquivo de novo para completar.');
+}
+
+// ---------- eventos ----------
+function ir(r) { if (location.hash === '#' + r) desenha(); else location.hash = r; scrollTo(0, 0); }
+const ACOES = {
+  ir: v => ir(v), novo: () => { if (S.form && !S.form.novo) S.form = null; ir('lancar'); },
+  mes: v => { S.mes = v; fechamento(); }, det: v => detalhe(v), fecha: () => $('#dlg').close(), acerto: v => acerto(v), pagar: (v, b) => pagar(v, b.dataset.p),
+  seg: (v, b) => { const f = S.form, k = b.dataset.k; if (k === 'tipo' && f.tipo !== v) { f.tipo = v; distribui(); lancar(); } else if (k === 'devedor') { f.devedor = +v; b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); poe($('#recebe'), h`Quem recebe: <b class="recebe">${nome(3 - v)}</b>`); } },
+  usaSoma: () => { const f = S.form; f.total = C.numero(f.parcelas.reduce((s, p) => s + C.lerValor(p.valor), 0)); $('#d-total').value = f.total; soma(); },
+  cancelaEd: () => { S.form = null; ir('movimentacoes'); }, edita: v => { S.form = formDe(porId(v)); $('#dlg').close(); ir('lancar'); },
+  limpaFiltro: () => { S.filtros = { ...FILTROS }; local.grava('filtros', S.filtros); movimentacoes(); },
+  async exclui(v, b) { const d = porId(v), l = ls().filter(x => x.divida.id === v), pg = C.resumo(l).pago[d.devedor];
+    if (!await pergunta(`Excluir “${d.descricao}”?`, (l.length > 1 ? `As ${l.length} parcelas saem dos saldos. ` : 'A dívida sai dos saldos. ') + (pg ? `Já há ${R$(pg)} pagos: esse valor também deixa de contar, mas o registro continua no Histórico. ` : '') + 'Dá para desfazer pelo Histórico.', 'Excluir', true)) return;
+    if (await grava(() => S.db.doc('dividas/' + v).update({ excluida: true, excluidaEm: Date.now() }), b)) { $('#dlg').close(); toast('Dívida excluída.'); } },
+  async restauraDivida(v, b) { if (await grava(() => S.db.doc('dividas/' + v).update({ excluida: false, excluidaEm: 0 }), b)) toast('Dívida de volta às contas.'); },
+  async estorna(v, b) { const p = S.pags.find(x => x.id === v); if (!await pergunta('Estornar este ' + (p.tipo === 'acerto' ? 'acerto?' : 'pagamento?'), (p.tipo === 'acerto' ? 'Os vencimentos quitados por ele voltam a ficar em aberto. ' : 'O valor volta a ficar pendente. ') + 'O registro continua no Histórico, marcado como estornado.', 'Estornar', true)) return;
+    if (await grava(() => S.db.doc('pagamentos/' + v).update({ estornado: true, estornadoEm: Date.now() }), b)) toast('Estorno registrado.'); },
+  limpaDemo: (v, b) => limpaDemo(b), criaDemo: async (v, b) => { if (await criaDemo(b)) desenha(); }, csvDividas, csvPags,
+  backup: () => salvaArq(`backup-jeitinho-${carimbo()}.json`, JSON.stringify({ formato: 'jeitinho-de-dever', versao: 1, feitoEm: carimbo(), config: S.cfg, dividas: S.dividas, pagamentos: S.pags }, null, 1)),
+  restaura: () => $('#arq').click(), copia: async () => { $('#copia').select(); try { await navigator.clipboard.writeText($('#copia').value); toast('Copiado.'); } catch { toast('Selecione o texto e copie.'); } }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; if (b.tagName === 'A') e.preventDefault(); ACOES[b.dataset.a](b.dataset.v, b); });
+document.addEventListener('input', e => {
+  const t = e.target;
+  if ('data' in t.dataset) { const n = t.value.replace(/\D/g, '').slice(0, 8); if (t.selectionStart === t.value.length) t.value = [n.slice(0, 2), n.slice(2, 4), n.slice(4)].filter(Boolean).join('/'); }
+  if (t.tagName !== 'SELECT' && (t.dataset.c || t.dataset.pv)) campo(t);
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'arq') { const f = t.files[0]; t.value = ''; if (f) restaura(f); }
+  else if (t.dataset.f) { S.filtros[t.dataset.f] = t.value; local.grava('filtros', S.filtros); listaMov(); }
+  else if (t.tagName === 'SELECT' && (t.dataset.c || t.dataset.pm)) campo(t);
+  else if (['total', 'cada'].includes(t.dataset.c) || t.dataset.pv) { const v = C.lerValor(t.value); if (v !== null) { t.value = C.numero(v); if (t.dataset.pv) S.form.parcelas[t.dataset.pv].valor = t.value; else S.form[t.dataset.c] = t.value; } }
+});
+let ocupado = false;
+document.addEventListener('submit', async e => {
+  const f = e.target; if (f.method === 'dialog') return; e.preventDefault(); if (ocupado) return; ocupado = true;
+  try {
+    if (f.id === 'fDiv') await salvaDivida(f); else if (f.id === 'fPag') await salvaPag(f); else if (f.id === 'fAc') await salvaAcerto(f);
+    else { const c = lerNomes(f), demo = e.submitter?.value === 'demo'; if (c && await grava(() => S.db.doc('config/principal').set(c), e.submitter)) { if (f.id === 'fNomes') toast('Nomes salvos.'); else if (demo) await criaDemo(); } }
+  } finally { ocupado = false; }
+});
+$('#dlg').addEventListener('close', () => { S.det = S.pag = null; });
+addEventListener('hashchange', () => { if (pronto()) { desenha(); scrollTo(0, 0); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.cfg && pronto()) atualiza(); });
+
+// ---------- início ----------
+async function comeca(d) {
+  if (d?.form) { S.form = d.form; S.mes = d.mes || S.mes; }
+  claude_('downloads').then(x => { S.baixar = x; });
+  S.db = await claude_('db');
+  if (!S.db) { S.erro = 'Entre na sua conta do Claude para abrir as contas de vocês.'; return desenha(); }
+  const falhou = () => { S.erro = 'As contas não puderam ser carregadas. Feche e abra o aplicativo de novo.'; desenha(); };
+  const t = setTimeout(() => { if (!pronto()) poe($('#tela'), h`<div class="larg vazio" role="status">Sem conexão com os dados ainda. Continuo tentando.</div>`); else toast('Sem conexão: os dados podem estar desatualizados.'); }, 10000);
+  const certo = {}, ok = (k, s) => { if (!s.metadata.fromCache) { certo[k] = 1; if (certo.c && certo.d && certo.p) clearTimeout(t); } };
+  S.db.doc('config/principal').onSnapshot(s => { ok('c', s); if (!s.exists && s.metadata.fromCache) return; S.cfg = s.exists ? s.data() : null; S.cfgLida = true; atualiza(); }, falhou);
+  const lidas = new Set(), col = (n, k, c) => S.db.collection(n).onSnapshot(s => { ok(c, s); if (s.empty && s.metadata.fromCache) return; S[k] = s.docs.map(x => x.data()); lidas.add(n); S.lidas = lidas.size; atualiza(); }, falhou);
+  col('dividas', 'dividas', 'd'); col('pagamentos', 'pags', 'p');
+}
+const claude_ = async n => { try { return await window.claude?.use(n) ?? null; } catch { return null; } };
+const quente = window.claude?.hot;
+quente?.snapshot(() => ({ form: S.form, mes: S.mes }));
+if (quente?.ready) quente.ready(comeca); else comeca(quente?.data ?? {});
+}
+</script>
+</body></html>
