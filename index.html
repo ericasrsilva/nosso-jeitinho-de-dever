@@ -102,6 +102,8 @@ dialog .form{padding-top:14px}.cab{display:flex;justify-content:space-between;al
 <main id="tela"><div class="larg vazio" role="status">Abrindo as contas…</div></main>
 <dialog id="dlg"></dialog><dialog id="conf"></dialog><div id="toast" role="status" hidden></div>
 
+<script src="config-firebase.js"></script>
+<script src="sincronizacao.js"></script>
 <script src="armazenamento.js"></script>
 <script src="calculo.js"></script>
 <script>
@@ -224,7 +226,7 @@ function ajustes() {
   poe($('#tela'), h`<div class="larg" style="padding-top:20px"><h1>Ajustes</h1><form class="form" id="fNomes"><div class="duo"><div><label for="n1">Primeira pessoa</label><input id="n1" maxlength="30" value="${S.cfg.p1}"></div><div><label for="n2">Segunda pessoa</label><input id="n2" maxlength="30" value="${S.cfg.p2}"></div></div><div><label for="nApp">Nome do aplicativo</label><input id="nApp" maxlength="40" value="${S.cfg.app}"></div><p class="erro" role="alert"></p><div><button class="pri">Salvar nomes</button></div></form>
   <section class="sec"><h2>Exportar para Excel</h2><div class="acoes"><button data-a="csvDividas">Dívidas (CSV)</button><button data-a="csvPags">Pagamentos (CSV)</button></div></section>
   <section class="sec"><h2>Backup</h2><p class="mute" style="padding-bottom:12px">Restaurar substitui tudo o que está no aplicativo pelo conteúdo do arquivo.</p><div class="acoes"><button data-a="backup">Fazer backup</button><button data-a="restaura">Restaurar backup</button></div><input type="file" id="arq" accept=".json,application/json" hidden></section>
-  <section class="sec"><h2>Exemplos</h2><div class="acoes">${demo ? h`<button class="perigo" data-a="limpaDemo">Apagar exemplos</button>` : h`<button data-a="criaDemo">Carregar exemplos</button>`}</div></section></div>`);
+  <section class="sec"><h2>Exemplos</h2><div class="acoes">${demo ? h`<button class="perigo" data-a="limpaDemo">Apagar exemplos</button>` : h`<button data-a="criaDemo">Carregar exemplos</button>`}</div></section>${window.claude.sair && h`<section class="sec"><h2>Acesso</h2><button data-a="sair">Sair deste aparelho</button></section>`}</div>`);
 }
 
 // ---------- formulário de lançamento ----------
@@ -370,7 +372,7 @@ async function grava(fn, bt) {
     try { await fn(); } catch (e) { if (e?.code !== 'unavailable') throw e; await new Promise(r => setTimeout(r, 600 + Math.random() * 600)); await fn(); }
     return true;
   } catch (e) {
-    toast(e?.code === 'invalid_argument' ? 'Não foi salvo. Seu acesso pode ser só de leitura: peça acesso de Editor.' : e?.code === 'quota_exceeded' ? 'Não foi salvo: o espaço de dados está cheio.' : 'Não foi salvo. Verifique a conexão e tente de novo.');
+    toast(e?.code === 'sem_permissao' ? 'Não foi salvo: este acesso não tem permissão. Confira as regras do Firestore.' : e?.code === 'quota_exceeded' ? 'Não foi salvo: o espaço de dados está cheio.' : 'Não foi salvo. Verifique a conexão e tente de novo.');
     return false;
   } finally { if (bt) bt.disabled = false; }
 }
@@ -438,7 +440,7 @@ const ACOES = {
     if (await grava(() => S.db.doc('pagamentos/' + v).update({ estornado: true, estornadoEm: Date.now() }), b)) toast('Estorno registrado.'); },
   limpaDemo: (v, b) => limpaDemo(b), criaDemo: async (v, b) => { if (await criaDemo(b)) desenha(); }, csvDividas, csvPags,
   backup: () => salvaArq(`backup-jeitinho-${carimbo()}.json`, JSON.stringify({ formato: 'jeitinho-de-dever', versao: 1, feitoEm: carimbo(), config: S.cfg, dividas: S.dividas, pagamentos: S.pags }, null, 1)),
-  restaura: () => $('#arq').click(), copia: async () => { $('#copia').select(); try { await navigator.clipboard.writeText($('#copia').value); toast('Copiado.'); } catch { toast('Selecione o texto e copie.'); } }
+  sair: () => window.claude.sair(), restaura: () => $('#arq').click(), copia: async () => { $('#copia').select(); try { await navigator.clipboard.writeText($('#copia').value); toast('Copiado.'); } catch { toast('Selecione o texto e copie.'); } }
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; if (b.tagName === 'A') e.preventDefault(); ACOES[b.dataset.a](b.dataset.v, b); });
 document.addEventListener('input', e => {
@@ -470,8 +472,8 @@ async function comeca(d) {
   if (d?.form) { S.form = d.form; S.mes = d.mes || S.mes; }
   claude_('downloads').then(x => { S.baixar = x; });
   S.db = await claude_('db');
-  if (!S.db) { S.erro = 'Entre na sua conta do Claude para abrir as contas de vocês.'; return desenha(); }
-  const falhou = () => { S.erro = 'As contas não puderam ser carregadas. Feche e abra o aplicativo de novo.'; desenha(); };
+  if (!S.db) { S.erro = 'O banco de dados não abriu. Verifique a conexão e abra o aplicativo de novo.'; return desenha(); }
+  const falhou = e => { S.erro = e?.code === 'sem_permissao' ? 'Este acesso não tem permissão para ver as contas. Confira os UIDs nas regras do Firestore.' : 'As contas não puderam ser carregadas. Feche e abra o aplicativo de novo.'; desenha(); };
   const t = setTimeout(() => { if (!pronto()) poe($('#tela'), h`<div class="larg vazio" role="status">Sem conexão com os dados ainda. Continuo tentando.</div>`); else toast('Sem conexão: os dados podem estar desatualizados.'); }, 10000);
   const certo = {}, ok = (k, s) => { if (!s.metadata.fromCache) { certo[k] = 1; if (certo.c && certo.d && certo.p) clearTimeout(t); } };
   S.db.doc('config/principal').onSnapshot(s => { ok('c', s); if (!s.exists && s.metadata.fromCache) return; S.cfg = s.exists ? s.data() : null; S.cfgLida = true; atualiza(); }, falhou);

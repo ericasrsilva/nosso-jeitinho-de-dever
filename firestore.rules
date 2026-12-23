@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Troque pelos dois UIDs que aparecem em Authentication > Users
+    function daCasa() {
+      return request.auth != null && request.auth.uid in ['UID_DA_PRIMEIRA_PESSOA', 'UID_DA_SEGUNDA_PESSOA'];
+    }
+    match /config/{id}     { allow read, write: if daCasa(); }
+    match /dividas/{id}    { allow read, write: if daCasa(); }
+    match /pagamentos/{id} { allow read, write: if daCasa(); }
+  }
+}

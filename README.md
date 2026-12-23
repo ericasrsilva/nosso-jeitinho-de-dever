@@ -10,7 +10,8 @@ Para usar pelo celular, publique com o GitHub Pages: **Settings > Pages > Deploy
 
 ## Onde ficam os dados
 
-Nesta versão, os dados ficam só no navegador de cada aparelho. **Não há sincronização entre as duas pessoas.** Limpar os dados do navegador apaga as contas, então use Ajustes > Fazer backup.
+- **Sem configurar nada:** só no navegador de cada aparelho, sem sincronização. Limpar os dados do navegador apaga as contas, então use Ajustes > Fazer backup.
+- **Com o Firebase:** num banco compartilhado, com login. O que um lança aparece na hora para o outro. Veja [SINCRONIZACAO.md](SINCRONIZACAO.md).
 
 Não envie arquivos de backup ou CSV para o repositório: eles contêm as suas contas.
 
@@ -19,6 +20,9 @@ Não envie arquivos de backup ou CSV para o repositório: eles contêm as suas c
 - `index.html`: telas e interações
 - `calculo.js`: regras financeiras, em centavos inteiros
 - `armazenamento.js`: gravação no navegador
+- `sincronizacao.js`: login e gravação no Firebase
+- `config-firebase.js`: configuração do seu projeto
+- `firestore.rules`: regras de acesso ao banco
 - `testes/calculo.test.js`: testes das regras
 
 ## Testes
